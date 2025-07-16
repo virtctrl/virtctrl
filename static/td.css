@@ -1,0 +1,17 @@
+.vm-position {
+    position: relative;
+}
+
+.vm-status {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 5px;
+    height: 20px;
+}
+
+.vm-stopped { background: #ff9b9b; }
+/*.vm-running { background-color: green; }
+.vm-progress { background-color: #6c757d; }
+*/

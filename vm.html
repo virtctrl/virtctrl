@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href=" https://use.fontawesome.com/releases/v6.6.0/css/all.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <link rel="stylesheet" href="static/drop.css">
+    <title>Document</title>
+</head>
+
+<body>
+    <style>
+        .nav-tabs {
+            font-size: 15px;
+            color: #555555 !important;
+        }
+
+        .nav-tabs .nav-link {
+            border: none;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+        }
+
+        .nav-tabs .nav-link.active {
+            border-bottom: 2px solid #7dc9fd;
+            /* Цвет подчеркивания активной вкладки */
+            font-weight: 600;
+        }
+
+        .nav-tabs .nav-link:hover {
+            border-bottom: 2px solid #7dc9fd;
+            /* Цвет подчеркивания при наведении */
+        }
+    </style>
+
+    <div class="container cont">
+
+        <div class="row">
+            <div class="col-sm space-col"></div>
+        </div>
+
+        <div class="row ms-lg-5 me-lg-5 ps-lg-3 pe-lg-3">
+            <div class="col">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div class="d-flex align-items-center">
+                        <!-- Кнопки с текстом скрытым на маленьких экранах -->
+                        <button type="button" class="btn btn-sm btn-green text-nowrap me-2">
+                            <i class="fa-solid fa-arrow-left" style="vertical-align: middle; font-size: 14px;"></i>
+                            <i class="fa-solid fa-list" style="vertical-align: middle; font-size: 14px;"></i>
+                        </button>
+                        <button type="button" class="btn btn-sm btn-light text-nowrap me-2" data-action="refresh">
+                            <i class="fa-solid fa-rotate"></i>
+                        </button>
+                        <button type="button" class="btn btn-sm btn-blue text-nowrap me-2 ms-3 action-btn"
+                            data-action="start" style="font-size: 15px;">
+                            <span class="d-none d-md-inline">Start</span>
+                            <i class="fa-solid fa-play"></i>
+                        </button>
+
+                        <div class="dropdown me-2">
+                            <button class="btn btn-sm btn-light text-nowrap dropdown-toggle action-btn" type="button"
+                                data-bs-toggle="dropdown" aria-expanded="false" data-action="power-off"
+                                style="font-size: 15px;">
+                                <span class="d-none d-md-inline">Power off</span>
+                                <i class="fa-solid fa-power-off"></i>
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Power off</a></li>
+                                <li><a class="dropdown-item" href="#">Power off hard</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="dropdown me-2">
+                            <button class="btn btn-sm btn-light text-nowrap dropdown-toggle action-btn" type="button"
+                                data-bs-toggle="dropdown" aria-expanded="false" data-action="reboot"
+                                style="font-size: 15px;">
+                                <span class="d-none d-md-inline">Reboot</span>
+                                <i class="fa-solid fa-rotate-right"></i>
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Reboot</a></li>
+                                <li><a class="dropdown-item" href="#">Reboot hard</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="dropdown me-2">
+                            <button class="btn btn-sm btn-light text-nowrap dropdown-toggle action-btn" type="button"
+                                data-bs-toggle="dropdown" aria-expanded="false" data-action="migrate"
+                                style="font-size: 15px;">
+                                <span class="d-none d-md-inline">Migrate</span>
+                                <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Migrate online</a></li>
+                                <li><a class="dropdown-item" href="#">Migrate offline</a></li>
+                            </ul>
+                        </div>
+
+                        <button type="button" class="btn btn-sm btn-red text-nowrap me-2 action-btn"
+                            data-action="delete" style="font-size: 15px;">
+                            <span class="d-none d-md-inline">Delete</span>
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm space-col"></div>
+        </div>
+
+
+        <div class="row ms-lg-5 me-lg-5 ps-lg-3 pe-lg-3">
+            <div class="col">
+
+
+                <nav>
+                    <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                        <button class="nav-link custom-link active" id="nav-home-tab" data-bs-toggle="tab"
+                            data-bs-target="#nav-home" type="button" role="tab" aria-controls="nav-home"
+                            aria-selected="true">Info</button>
+                        <button class="nav-link custom-link" id="nav-contact-tab" data-bs-toggle="tab"
+                            data-bs-target="#nav-contact" type="button" role="tab" aria-controls="nav-contact"
+                            aria-selected="false">Network</button>
+                        <button class="nav-link custom-link" id="nav-contact-tab" data-bs-toggle="tab"
+                            data-bs-target="#nav-contact" type="button" role="tab" aria-controls="nav-contact"
+                            aria-selected="false">Snapshot</button>
+                        <button class="nav-link custom-link" id="nav-contact-tab" data-bs-toggle="tab"
+                            data-bs-target="#nav-contact" type="button" role="tab" aria-controls="nav-contact"
+                            aria-selected="false">Configuration</button>
+
+                    </div>
+                </nav>
+                <div class="tab-content" id="nav-tabContent">
+                    <div class="tab-pane fade show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab"
+                        tabindex="0">
+                        <div class="row mt-3">
+                            <div class="col-md-4">
+                                <h5>Information</h5>
+                                <div id="vm-info" class="mt-4">
+                                    <!-- Тут появятся данные -->
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <small class="text-muted">CPU Usage (%)</small>
+                                        <canvas id="cpuChart" height="150"></canvas>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <small class="text-muted">RAM Usage (MB)</small>
+                                        <canvas id="ramChart" height="150"></canvas>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <small class="text-muted">Net Usage (Kbps)</small>
+                                            <canvas id="netChart" height="150"></canvas>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <small class="text-muted">Disk I/O (MB/s)</small>
+                                            <canvas id="diskChart" height="150"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="nav-contact" role="tabpanel" aria-labelledby="nav-contact-tab"
+                        tabindex="0">
+                        <div class="container-sm mt-3">
+                            <table id="vm" class="table"
+                               style="max-width: 600px;" >
+                                <thead style="font-size: 15px; font-weight: 500;">
+                                    <tr>
+                                        <th scope="col">IP adress</th>
+                                        <th scope="col">Mask</th>
+                                        <th scope="col">Gateway</th>
+                                        <th scope="col">PTR</th>
+                                    </tr>
+                                </thead>
+                                <td>172.16.1.13</td>
+                                <td>255.255.255.0</td>
+                                <td>172.16.1.1</td>
+                                <td></td>
+                                <tbody>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="nav-contact" role="tabpanel" aria-labelledby="nav-contact-tab"
+                        tabindex="0">...</div>
+                    <div class="tab-pane fade" id="nav-contact" role="tabpanel" aria-labelledby="nav-contact-tab"
+                        tabindex="0">...</div>
+                    <div class="tab-pane fade" id="nav-contact" role="tabpanel" aria-labelledby="nav-contact-tab"
+                        tabindex="0">...</div>
+
+                </div>
+
+            </div>
+        </div>
+
+
+
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1"></script>
+    <script type="module" src="js/data.js"></script>
+    <script type="module" src="js/vm.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

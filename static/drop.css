@@ -1,0 +1,263 @@
+
+
+
+body {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+}
+
+.navbar {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.active {
+    color: #555555 !important;
+
+}
+
+.custom-link {
+    text-decoration: none;
+    color: #b0b0b0;
+    transition: color 0.3s;
+}
+
+.custom-link:hover,
+.custom-link:active,
+.custom-link:focus {
+    color: #555555;
+}
+
+
+.card {
+    /*background-color: #74c0fc;*/
+    background-color: #f0f1f3;
+    margin-left: auto;
+    margin-right: auto;
+    height: 200px;
+    color: #555555;
+
+}
+
+/*.container {
+    max-width: 1200px;
+}
+*/
+
+.total {
+    font-size: 16px;
+    font-weight: 300;
+}
+
+.space-col {
+    height: 40px;
+}
+
+.dropdown-header {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+
+  /*--bs-form-check-input-bg: #f0f1f3*/
+.form-select:focus {
+    border-color: #6c757d !important;
+    box-shadow: 0 0 1px #9fa5aa !important;
+}
+
+.form-control:focus {
+    border-color: #6c757d !important;
+    box-shadow: 0 0 1px #9fa5aa !important;
+}
+.form-check-input:focus {
+    background-color: #fff !important;
+    border-color: #9fa5aa !important;
+    box-shadow: 0 0 1px #9fa5aa !important;
+}
+.form-check-input:checked{
+    background-color: #9fa5aa !important;
+    border: 0;
+}
+
+
+.fa-solid {
+    display: inline-block !important;
+    margin-bottom: -1px !important;
+  }
+
+
+
+.navbar-brand i {
+    color: #74C0FC;
+}
+
+
+.table {
+    background-color: #ffffff;
+    border-radius: 8px;
+}
+
+.table th, .table td {
+    vertical-align: middle;
+    color: #555555 !important;  
+}
+
+.table thead th {
+    background-color: #f0f1f3;
+    color: #555555 !important;
+}
+
+.table tbody tr:hover {
+    background-color: #f8f9fa !important;
+}
+
+.input-group-text {
+    background-color: #f1f3f5;
+    border-color: #f1f3f5;
+}
+
+.input-group-text i {
+    color: #64676d;
+}
+
+.cont {
+    margin-top: 20px;
+}
+
+.space-col {
+    height: 20px;
+}
+
+.dropdown-menu {
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.dropdown-item {
+    color: #555555; /* Измененный цвет шрифта */
+}
+
+.dropdown-item:hover {
+    background-color: #f1f3f5;
+}
+
+.narrow-cell {
+    width: 5%;
+}
+
+.pagination {
+    justify-content: right;
+    border: none;
+}
+
+.pagination .page-item .page-link {
+    border: none;
+    color: #777777; /* Серый цвет текста */
+}
+
+.pagination .page-item.active .page-link {
+    background-color: #f0f1f3; /* Светло-серый фон для активной страницы */
+    color: #555555; /* Цвет текста для активной страницы */
+}
+
+.statistics {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.table {
+    --bs-table-hover-bg: #f0f1f3;
+}
+
+
+.statistics b {
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.statistics small {
+    font-size: 14px;
+    color: gray;
+    font-weight: 500;
+}
+
+.btn-light {
+    background-color: #f0f1f3;
+    border-color: #f0f1f3 !important;
+    font-size: 15px;
+}
+
+
+.btn-green {
+    background-color: #7fd1ae;
+    border-color: #7fd1ae;
+    font-size: 15px;
+}
+
+.btn-green:hover {
+    background-color: #64b996;
+    border-color: #64b996;
+}
+
+.btn-blue {
+    background-color: #7dc9fd;
+    border-color: #7dc9fd;
+}
+
+.btn-blue:hover {
+    background-color: #60bbf8;
+    border-color: #60bbf8;
+}
+
+.btn-blue:active {
+    background-color: #7dc9fd !important;
+    border-color: #7dc9fd !important;
+}
+
+.btn-red {
+    background-color: #ff6b6b;
+    border-color: #ff6b6b;
+}
+
+.btn-red:hover {
+    background-color: #e55959; /* Цвет при наведении */
+    border-color: #e55959;
+}
+
+.btn-red:active {
+    background-color: #ff6b6b !important; /* Цвет при наведении */
+    border-color: #ff6b6b !important;
+}
+
+.btn.disabled, .btn:disabled {
+    border: none;
+    background-color: #e9ecef; /* Серый фон для отключенных кнопок */
+    color: #6c757d; /* Серый цвет текста для отключенных кнопок */
+}
+
+.alert {
+    font-size: 15px;
+}
+
+.btn-close {
+    font-size: 13px;
+}
+
+
+@media (max-width: 767.98px) {
+    .offcanvas {
+        --bs-offcanvas-width: 75%;
+    }
+}
+
+.navbar-toggler {
+    --bs-navbar-toggler-border-color: #fff;
+    --bs-navbar-active-color: #fff;
+}
+
+.navbar-toggler:focus,
+.navbar-toggler:active,
+.navbar-toggler:hover {
+    outline: none;
+    box-shadow: none;
+}

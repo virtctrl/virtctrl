@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>virtctrl</title>
+    <link rel="stylesheet" href=" https://use.fontawesome.com/releases/v6.6.0/css/all.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+    <link href="https://cdn.datatables.net/v/bs5/jq-3.7.0/dt-2.2.2/b-3.2.2/r-3.0.4/sp-2.3.3/sl-3.0.0/datatables.min.css"
+        rel="stylesheet" integrity="sha384-KeMFsf9NMM6oZy/0DOggrrGI7ROBFAqQuXxqLTh9nzExGi25EoHXCo17OMTQW7nr"
+        crossorigin="anonymous">
+    <link rel="stylesheet" href="static/td.css">
+</head>
+
+<body>
+    <div class="container-sm mt-5" id="vm-table">
+        <table id="vm" class="table table-sm border-opacity-75 table-hover"
+            style="font-size: 15px; font-weight: 400; border-bottom: #f4f4f4">
+            <thead style="font-size: 15px; font-weight: 500;">
+                <tr>
+                    <th scope="col"></th>
+                    <th scope="col">ID</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Owner</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">IPs</th>
+                    <th scope="col">Plan</th>
+                    <th scope="col">OS</th>
+                    <th scope="col">Node</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+    </div>
+    <!-- Modal button Delete -->
+    <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="staticBackdropLabel">Delete VM</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    ...
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-danger" id="confirmDelBtn">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal button Stop-->
+    <div class="modal fade" id="staticbtnStop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="staticbtnStopLabel">Stop VM</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    ...
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-danger" id="confirmStopBtn">Stop</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal button Start-->
+    <div class="modal fade" id="staticbtnStart" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="staticbtnStartLabel">Start VM</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    ...
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-danger" id="confirmStartBtn">Start</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Форма для создания ВМ (изначально скрыта) -->
+    <div id="createVmFormContainer" style="display: none;">
+        <div class="container-sm mt-5">
+            <div class="row">
+                <div class="col-12">
+                    <button type="button" class="btn btn-sm btn-secondary" id="backButton">Back</button>
+                    <button type="button" class="btn btn-sm btn-secondary" id="resetButton">Reset</button>
+                    <button type="button" class="btn btn-sm btn-secondary" id="submitVm">Create</button>
+                </div>
+                <div class="col-12 mt-3">
+                    <form id="createVmForm">
+                        <div class="mb-3">
+                            <label for="vmName" class="form-label">VM name</label>
+                            <input type="text" class="form-control" id="vmName" placeholder="Enter VM name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="vmPlan" class="form-label">Plan</label>
+                            <select class="form-select" id="vmPlan" required>
+                                <option value="VPS 1">VPS 1</option>
+                                <option value="VPS 2">VPS 2</option>
+                                <option value="VPS 3">VPS 3</option>
+                                <option value="VPS 4">VPS 4</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="vmOs" class="form-label">Operating System</label>
+                            <select class="form-select" id="vmOs" required>
+                                <option value="Debian 12">Debian 12</option>
+                                <option value="Ubuntu 20.04">Ubuntu 24.04</option>
+                                <option value="CentOS 7">AlmaLinux 9</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="vmNode" class="form-label">Node</label>
+                            <select class="form-select" id="vmNode" required>
+                                <option value="kvm-nvme1.virtctrl.com">kvm-nvme1.virtctrl.com</option>
+                                <option value="kvm-nvme2.virtctrl.com">kvm-nvme2.virtctrl.com</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--Alert-->
+    <div class="flex position-fixed bottom-0 end-0 me-3" id="bottom-alert"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/js/bootstrap.bundle.min.js"
+        integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.datatables.net/v/bs5/jq-3.7.0/dt-2.2.2/b-3.2.2/r-3.0.4/sp-2.3.3/sl-3.0.0/datatables.min.js"
+        integrity="sha384-hIgvw9SKCFtq1RXV20NooG6LVZ9ZirvHPY5UnwVQuTHbk1z65beirfL1/hRfVGiT"
+        crossorigin="anonymous"></script>
+
+    <script type="module" src="js/data.js"></script>
+    <script type="module" src="js/dt.js"></script>
+</body>
+
+</html>
