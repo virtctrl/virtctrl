@@ -212,27 +212,52 @@ let table = new DataTable('#vm', {
                     }
                 },
                 {
-                    text: 'Stop', // Кнопка для открытия модального окна
-                    className: 'btn btn-sm btn-warning text-nowrap me-3 mb-3 rounded-1 disabled',
-                    action: function (e, dt, node, config) {
-                        const runningVM = table.rows({ selected: true })
-                            .data()
-                            .toArray()
-                            .filter(vm => vm.status === 'RUNNING');
-
-                        // ID ВМ
-                        const vmID = runningVM.map(vm => vm.id);
-                        showModal('staticbtnStop', `Do you want to stop VM with ID: ${vmID}?`);
-                    }
+                    extend: 'collection', // Создаём dropdown кнопку
+                    text: 'Actions', // Текст на кнопке
+                    className: 'btn btn-sm btn-light text-nowrap me-4 mb-3 rounded-1 vb',
+                    buttons: [
+                        {
+                            text: 'Edit', // Пункт меню "Edit"
+                            action: function (e, dt, node, config) {
+                                alert('Edit action triggered');
+                            }
+                        },
+                        {
+                            text: 'Delete', // Пункт меню "Delete"
+                            action: function (e, dt, node, config) {
+                                alert('Delete action triggered');
+                            }
+                        },
+                        {
+                            text: 'Export to CSV', // Пункт меню "Export to CSV"
+                            action: function (e, dt, node, config) {
+                                alert('Export to CSV action triggered');
+                            }
+                        }
+                    ]
                 },
                 {
-                    text: 'Delete', // Кнопка для открытия модального окна
-                    className: 'btn btn-sm btn-danger text-nowrap me-4 mb-3 rounded-1 disabled',
-                    action: function (e, dt, node, config) {
-                        let checkboxes = table.rows({ selected: true }).data().pluck('id').toArray();
-                        showModal('staticBackdrop', `Do you want to delete VM with ID: ${checkboxes}?`);
-                    }
-                },
+        text: 'Stop', // Кнопка для открытия модального окна
+        className: 'btn btn-sm btn-warning text-nowrap me-3 mb-3 rounded-1 disabled',
+        action: function (e, dt, node, config) {
+            const runningVM = table.rows({ selected: true })
+                .data()
+                .toArray()
+                .filter(vm => vm.status === 'RUNNING');
+
+            // ID ВМ
+            const vmID = runningVM.map(vm => vm.id);
+            showModal('staticbtnStop', `Do you want to stop VM with ID: ${vmID}?`);
+        }
+    },
+    {
+        text: 'Delete', // Кнопка для открытия модального окна
+        className: 'btn btn-sm btn-danger text-nowrap me-4 mb-3 rounded-1 disabled',
+        action: function (e, dt, node, config) {
+            let checkboxes = table.rows({ selected: true }).data().pluck('id').toArray();
+            showModal('staticBackdrop', `Do you want to delete VM with ID: ${checkboxes}?`);
+        }
+    },
 
             ]
         },
