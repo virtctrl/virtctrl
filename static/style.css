@@ -1,0 +1,291 @@
+body {
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --bs-pagination-disabled-border-color: #ffffff26;
+}
+
+/* Убираем объединение кнопок в группу */
+.dt-buttons {
+    display: flex;
+}
+
+
+
+#table {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    background-color: #ffffff;
+    border-radius: 8px; 
+}
+
+#table th, #table td {
+    vertical-align: middle;
+    color: #555555 !important;  
+}
+
+#table thead th {
+    background-color: #f0f1f3;
+    color: #555555 !important;
+}
+
+#table tbody tr:hover {
+    background-color: #f8f9fa !important;
+}
+
+#table {
+    --bs-table-hover-bg: #f0f1f3;
+}
+
+
+
+.pagination {
+    font-family: 'Poppins', sans-serif;
+    justify-content: right;
+    border: none;
+    font-size: 16px;
+    --bs-pagination-disabled-bg: #ffffff26;
+    --bs-pagination-disabled-border-color: #ffffff26;
+}
+
+.pagination .page-item .page-link {
+    border: none;
+    color: #777777; /* Серый цвет текста */
+}
+
+.pagination .page-item .page-link:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: #f0f1f3; /* Светло-серый фон для активной страницы */
+    color: #555555; /* Цвет текста для активной страницы */
+}
+
+.btn-green {
+    background-color: #7fd1ae;
+    border-color: #7fd1ae;
+    font-size: 15px;
+    color: black;
+}
+
+.btn-green:hover {
+    background-color: #64b996;
+    border-color: #64b996;
+}
+
+
+.container-sm {
+    max-width: 1200px;
+}
+
+.navbar {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+
+}
+
+
+
+.navbar-brand i {
+    color: #74C0FC;
+}
+
+
+.vb {
+    font-size: 15px;
+}
+
+
+
+table.table.dataTable>tbody>tr.selected {
+    box-shadow: none; /* Убираем тень */
+    color: inherit; /* Оставляем обычный цвет текста */
+    background-color: transparent; /* Убираем фоновый цвет */
+}
+
+table.table.dataTable>tbody>tr.selected>* {
+    box-shadow: none; /* Убираем тень */
+    color: inherit; /* Оставляем обычный цвет текста */
+    background-color: transparent; /* Убираем фоновый цвет */
+}
+
+table.table.dataTable.table-hover>tbody>tr.selected:hover>* {
+    box-shadow: none; /* Убираем тень */
+    color: inherit; /* Оставляем обычный цвет текста */
+    background-color: #f0f1f3; /* Убираем фоновый цвет */
+
+}
+
+.btn-red {
+    background-color: #ff6b6b;
+    border-color: #ff6b6b;
+    color: black;
+}
+
+.btn-red:hover {
+    background-color: #e55959; /* Цвет при наведении */
+    border-color: #e55959;
+    color: black;
+}
+
+.btn-red:active {
+    background-color: #ff6b6b !important; /* Цвет при наведении */
+    border-color: #ff6b6b !important;
+    color: black;
+}
+
+.btn.disabled, .btn:disabled {
+    border: none;
+    background-color: #e9ecef; /* Серый фон для отключенных кнопок */
+    color: #6c757d; /* Серый цвет текста для отключенных кнопок */
+}
+
+.btn-light {
+    background-color: #f0f1f3;
+    border-color: #f0f1f3 !important;
+    font-size: 15px;
+}
+
+.btn-blue {
+    background-color: #7dc9fd;
+    border-color: #7dc9fd;
+    color: black;
+}
+
+.btn-blue:hover {
+    background-color: #4DBBD3;
+    border-color: #4DBBD3;
+    color: black;
+}
+
+.btn-blue:active {
+    background-color: #7dc9fd !important;
+    border-color: #7dc9fd !important;
+    color: black;
+}
+
+
+
+.statistics {
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+}
+
+.table {
+    --bs-table-hover-bg: #f0f1f3;
+}
+
+
+.statistics b {
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.statistics small {
+    font-size: 14px;
+    color: gray;
+    font-weight: 500;
+}
+
+.form-select:focus {
+    border-color: #6c757d !important;
+    box-shadow: 0 0 1px #9fa5aa !important;
+}
+
+.form-control:focus {
+    border-color: #6c757d !important;
+    box-shadow: 0 0 1px #9fa5aa !important;
+}
+
+
+
+
+
+
+
+/* Обычный чекбокс */
+.form-check-input {
+    background-color: transparent !important; /* Прозрачный фон */
+    border: 1px solid #dee2e6 !important; /* Серый цвет границы */
+    box-shadow: none !important;
+}
+
+/* Галочка темно-серого цвета, фон остается прозрачным */
+.form-check-input:checked {
+    background-color: transparent !important;
+    border: 1px solid #dee2e6 !important;
+}
+
+/* Стилизация галочки */
+.form-check-input:checked::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23495057' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M6 10l3 3 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+
+/* Состояние "частично выбран" (indeterminate) */
+.form-check-input:indeterminate {
+    background-color: transparent !important;
+    border: 1px solid #dee2e6 !important;
+}
+
+.form-check-input:indeterminate::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23495057' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M6 10h8'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+
+.dt-info {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 200;
+}
+
+#dt-search-0 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    max-width: 200px;
+}
+
+#dt-search-0::-webkit-search-cancel-button {
+    filter: invert(50%); /* Затемнение крестика */
+    cursor: pointer; /* Указатель */
+}
+
+#dt-search-0.form-control-sm {
+    background-color: transparent !important;
+}
+
+.card {
+    /*background-color: #74c0fc;*/
+    background-color: #f0f1f3;
+    margin-left: auto;
+    margin-right: auto;
+    height: 200px;
+    color: #555555;
+
+}
+
+.cont {
+    margin-top: 20px;
+}
+
+.total {
+    font-size: 16px;
+    font-weight: 300;
+}

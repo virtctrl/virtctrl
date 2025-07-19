@@ -1,3 +1,142 @@
+body {
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --bs-pagination-disabled-border-color: #ffffff26 !important;
+}
+
+/* Убираем объединение кнопок в группу */
+.dt-buttons {
+    display: flex;
+}
+
+table.table.dataTable>tbody>tr.selected {
+    box-shadow: none; /* Убираем тень */
+    color: inherit; /* Оставляем обычный цвет текста */
+    background-color: transparent; /* Убираем фоновый цвет */
+}
+
+table.table.dataTable>tbody>tr.selected>* {
+    box-shadow: none; /* Убираем тень */
+    color: inherit; /* Оставляем обычный цвет текста */
+}
+
+table.table.dataTable.table-hover>tbody>tr.selected:hover>* {
+    box-shadow: none; /* Убираем тень */
+    color: inherit; /* Оставляем обычный цвет текста */
+    background-color: #f0f1f3; /* Убираем фоновый цвет */
+
+}
+
+table.table.dataTable.table-hover>tbody>tr:hover>* {
+    box-shadow: none; /* Убираем тень */
+    color: inherit; /* Оставляем обычный цвет текста */
+    background-color: #f0f1f3; /* Убираем фоновый цвет */
+
+}
+
+#table-vm {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    background-color: #ffffff;
+    border-radius: 8px; 
+}
+
+#table-vm th, #table-vm td {
+    vertical-align: middle;
+    color: #555555 !important;  
+}
+
+#table-vm thead th {
+    background-color: #f0f1f3;
+    color: #555555 !important;
+}
+
+
+
+
+
+
+.btn.disabled, .btn:disabled {
+    border: none;
+    background-color: #e9ecef; /* Серый фон для отключенных кнопок */
+    color: #6c757d; /* Серый цвет текста для отключенных кнопок */
+}
+
+.btn-light {
+    background-color: #f0f1f3;
+    border-color: #f0f1f3 !important;
+    font-size: 15px;
+}
+
+
+.pagination {
+    font-family: 'Poppins', sans-serif;
+    justify-content: right;
+    border: none;
+    font-size: 16px;
+    --bs-pagination-disabled-bg: #ffffff26;
+    --bs-pagination-disabled-border-color: #ffffff26;
+}
+
+.pagination .page-item .page-link {
+    border: none;
+    color: #777777; /* Серый цвет текста */
+}
+
+.pagination .page-item .page-link:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: #f0f1f3; /* Светло-серый фон для активной страницы */
+    color: #555555; /* Цвет текста для активной страницы */
+}
+
+#dt-search-0 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    max-width: 200px;
+}
+
+#dt-search-0::-webkit-search-cancel-button {
+    filter: invert(50%); /* Затемнение крестика */
+    cursor: pointer; /* Указатель */
+}
+
+#dt-search-0.form-control-sm {
+    background-color: transparent !important;
+}
+
+.form-select:focus {
+    border-color: #6c757d !important;
+    box-shadow: 0 0 1px #9fa5aa !important;
+}
+
+.form-control:focus {
+    border-color: #6c757d !important;
+    box-shadow: 0 0 1px #9fa5aa !important;
+}
+
+.form-check-input {
+    border: 1px solid #dee2e6 !important; /* Серый цвет границы */
+    box-shadow: none !important;
+}
+
+.statistics b {
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.statistics small {
+    font-size: 14px;
+    color: gray;
+    font-weight: 500;
+}
+
 .vm-position {
     position: relative;
 }
@@ -15,3 +154,9 @@
 /*.vm-running { background-color: green; }
 .vm-progress { background-color: #6c757d; }
 */
+
+.dt-info {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 200;
+}

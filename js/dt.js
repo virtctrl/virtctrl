@@ -91,7 +91,23 @@ DataTable.defaults.layout = {
 // Удаляем по умолчанию используемые btn-secondary
 DataTable.Buttons.defaults.dom.button.className = 'btn';
 
-let table = new DataTable('#vm', {
+let table = new DataTable('#table-vm', {
+    pageLength: 3,
+    responsive: true,
+    columnDefs: [
+        {
+            targets: 1,
+            className: 'dt-body-center'
+        }
+      ],
+    // Отключаем текст справа от выпадающего меню
+    language: {
+        lengthMenu: '_MENU_',
+        // Убираем текст в форме поиска
+        search: '_INPUT_',
+        // Пагинация изменяем стрелочки на надпись
+  
+    },
 
     columns: [
         {
@@ -133,14 +149,7 @@ let table = new DataTable('#vm', {
             search: {
                 placeholder: 'Search'
             }
-        },
-        bottomEnd: {
-            paging: {
-                buttons: 3,
-                type: 'simple_numbers',
-            },
-
-        },
+        },                                                                      
         bottomStart: {
             pageLength: {
                 menu: [3, 5, 10, 25, 50],
@@ -175,7 +184,7 @@ let table = new DataTable('#vm', {
                 {
                     // Кнопка обновления таблицы
                     text: '<i class="fa-solid fa-rotate" style="vertical-align: middle; font-size: 15px;"></i>',
-                    className: 'btn btn-sm btn-secondary text-nowrap me-3 mb-3 rounded-1 btn-refresh',
+                    className: 'btn btn-sm btn-light text-nowrap me-3 mb-3 rounded-1 btn-refresh',
                     action: function (e, dt, node, config) {
                         const btnIcon = node.get(0).querySelector('i');
 
@@ -188,6 +197,7 @@ let table = new DataTable('#vm', {
                         setTimeout(() => {
                             table.clear();
                             table.rows.add(data.vm).draw();
+                            // Обновляем статистику ВМ
                             vmStatistic();
 
                             // Убираем вращение и включаем кнопку
@@ -198,7 +208,8 @@ let table = new DataTable('#vm', {
                     }
                 },
                 {
-                    text: 'Start', // Кнопка для открытия модального окна
+                    // Кнопка для открытия модального окна
+                    text: 'Start <i class="fa-solid fa-play" style="vertical-align: middle; font-size: 15px;"></i>',
                     className: 'btn btn-sm btn-primary text-nowrap me-3 mb-3 rounded-1 disabled',
                     action: function (e, dt, node, config) {
                         const stoppedVM = table.rows({ selected: true })
@@ -211,53 +222,31 @@ let table = new DataTable('#vm', {
                         showModal('staticbtnStart', `Do you want to start VM with ID: ${vmID}?`);
                     }
                 },
+
                 {
-                    extend: 'collection', // Создаём dropdown кнопку
-                    text: 'Actions', // Текст на кнопке
-                    className: 'btn btn-sm btn-light text-nowrap me-4 mb-3 rounded-1 vb',
-                    buttons: [
-                        {
-                            text: 'Edit', // Пункт меню "Edit"
-                            action: function (e, dt, node, config) {
-                                alert('Edit action triggered');
-                            }
-                        },
-                        {
-                            text: 'Delete', // Пункт меню "Delete"
-                            action: function (e, dt, node, config) {
-                                alert('Delete action triggered');
-                            }
-                        },
-                        {
-                            text: 'Export to CSV', // Пункт меню "Export to CSV"
-                            action: function (e, dt, node, config) {
-                                alert('Export to CSV action triggered');
-                            }
-                        }
-                    ]
+                    text: 'Stop <i class="fa-solid fa-power-off">', 
+                    className: 'btn btn-sm btn-light btn-stop text-nowrap me-3 mb-3 rounded-1 disabled',
+                    action: function (e, dt, node, config) {
+                        const runningVM = table.rows({ selected: true })
+                            .data()
+                            .toArray()
+                            .filter(vm => vm.status === 'RUNNING');
+
+                        // ID ВМ
+                        const vmID = runningVM.map(vm => vm.id);
+                        // Кнопка для открытия модального окна
+                        showModal('staticbtnStop', `Do you want to stop VM with ID: ${vmID}?`);
+                    }
                 },
                 {
-        text: 'Stop', // Кнопка для открытия модального окна
-        className: 'btn btn-sm btn-warning text-nowrap me-3 mb-3 rounded-1 disabled',
-        action: function (e, dt, node, config) {
-            const runningVM = table.rows({ selected: true })
-                .data()
-                .toArray()
-                .filter(vm => vm.status === 'RUNNING');
-
-            // ID ВМ
-            const vmID = runningVM.map(vm => vm.id);
-            showModal('staticbtnStop', `Do you want to stop VM with ID: ${vmID}?`);
-        }
-    },
-    {
-        text: 'Delete', // Кнопка для открытия модального окна
-        className: 'btn btn-sm btn-danger text-nowrap me-4 mb-3 rounded-1 disabled',
-        action: function (e, dt, node, config) {
-            let checkboxes = table.rows({ selected: true }).data().pluck('id').toArray();
-            showModal('staticBackdrop', `Do you want to delete VM with ID: ${checkboxes}?`);
-        }
-    },
+                    // Кнопка для открытия модального окна
+                    text: 'Delete <i class="fa-solid fa-trash" style="vertical-align: middle; font-size: 15px"></i>',
+                    className: 'btn btn-sm btn-danger text-nowrap me-4 mb-3 rounded-1 disabled',
+                    action: function (e, dt, node, config) {
+                        let checkboxes = table.rows({ selected: true }).data().pluck('id').toArray();
+                        showModal('staticBackdrop', `Do you want to delete VM with ID: ${checkboxes}?`);
+                    }
+                },
 
             ]
         },
@@ -302,7 +291,7 @@ table.on('select deselect', function () {
 
     //table.buttons('.btn-start')[stateStopped ? 'enable' : 'disable']();
     // Кнопка  Stop
-    table.buttons('.btn-warning')[stateRunning ? 'enable' : 'disable']();
+    table.buttons('.btn-stop')[stateRunning ? 'enable' : 'disable']();
     // Кнопка Delete
     table.buttons('.btn-danger')[selected.length > 0 ? 'enable' : 'disable']();
     // Кнопка Start
@@ -325,7 +314,7 @@ document.getElementById('confirmDelBtn').addEventListener('click', function () {
     // Обновляем localStorage
     saveData();
     // Принудительно деактивируем кнопку после удаления
-    table.buttons('.btn-warning, .btn-danger, .btn-warning').disable();
+    table.buttons('.btn-stop, .btn-danger, .btn-stop').disable();
 
     let msg = `VM deleted ID: ${selectedIds}`;
     createAlert(msg, 'secondary');
@@ -365,7 +354,7 @@ document.getElementById('confirmStartBtn').addEventListener('click', function ()
     // Сохраняем в localStorage
     saveData();
     // Выключаем кнопки
-    table.buttons('.btn-warning, .btn-danger, .btn-primary').disable();
+    table.buttons('.btn-stop, .btn-danger, .btn-primary').disable();
     createAlert(`VM starting ID: ${vmID}`, 'warning');
 
     bootstrap.Modal.getInstance('#staticbtnStart').hide();
@@ -400,7 +389,7 @@ document.getElementById('confirmStopBtn').addEventListener('click', function () 
     // Сохраняем в localStorage
     saveData();
     // Выключаем кнопки
-    table.buttons('.btn-warning, .btn-danger').disable();
+    table.buttons('.btn-stop, .btn-danger').disable();
     createAlert(`VM stopped ID: ${vmID}`, 'warning');
     bootstrap.Modal.getInstance('#staticbtnStop').hide();
 });
