@@ -65,15 +65,16 @@ body {
 }
 
 .btn-green {
-    background-color: #7fd1ae;
-    border-color: #7fd1ae;
-    font-size: 15px;
-    color: black;
-}
-
-.btn-green:hover {
-    background-color: #64b996;
-    border-color: #64b996;
+  --bs-btn-color: #000;
+  --bs-btn-bg: #7fd1ae;
+  --bs-btn-border-color: #7fd1ae;
+  --bs-btn-hover-bg: #64b996;
+  --bs-btn-hover-border-color: #64b996;
+  --bs-btn-active-bg: #64b996;
+  --bs-btn-active-border-color: #64b996;
+  --bs-btn-disabled-bg: #7fd1ae;
+  --bs-btn-disabled-border-color: #7fd1ae;
+  font-size: 15px; /* Кастомное свойство */
 }
 
 

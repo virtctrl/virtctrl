@@ -99,14 +99,14 @@ let table = new DataTable('#table-vm', {
             targets: 1,
             className: 'dt-body-center'
         }
-      ],
+    ],
     // Отключаем текст справа от выпадающего меню
     language: {
         lengthMenu: '_MENU_',
         // Убираем текст в форме поиска
         search: '_INPUT_',
         // Пагинация изменяем стрелочки на надпись
-  
+
     },
 
     columns: [
@@ -149,7 +149,7 @@ let table = new DataTable('#table-vm', {
             search: {
                 placeholder: 'Search'
             }
-        },                                                                      
+        },
         bottomStart: {
             pageLength: {
                 menu: [3, 5, 10, 25, 50],
@@ -176,7 +176,7 @@ let table = new DataTable('#table-vm', {
             buttons: [
                 {
                     text: 'Create  <i class="fa-solid fa-plus" style="vertical-align: middle; font-size: 15px;"></i>',
-                    className: 'btn btn-sm btn-success text-nowrap me-2 rounded-1 mb-3 vb',
+                    className: 'btn btn-sm btn-green text-nowrap me-2 rounded-1 mb-3 vb',
                     action: function () {
                         showCreateForm(); // Показываем форму
                     },
@@ -208,9 +208,8 @@ let table = new DataTable('#table-vm', {
                     }
                 },
                 {
-                    // Кнопка для открытия модального окна
                     text: 'Start <i class="fa-solid fa-play" style="vertical-align: middle; font-size: 15px;"></i>',
-                    className: 'btn btn-sm btn-primary text-nowrap me-3 mb-3 rounded-1 disabled',
+                    className: 'btn btn-sm btn-blue text-nowrap me-3 mb-3 rounded-1 disabled',
                     action: function (e, dt, node, config) {
                         const stoppedVM = table.rows({ selected: true })
                             .data()
@@ -219,12 +218,50 @@ let table = new DataTable('#table-vm', {
 
                         // ID ВМ
                         const vmID = stoppedVM.map(vm => vm.id);
+                        // Кнопка для открытия модального окна
                         showModal('staticbtnStart', `Do you want to start VM with ID: ${vmID}?`);
                     }
                 },
-
                 {
-                    text: 'Stop <i class="fa-solid fa-power-off">', 
+                    // Кнопка reboot
+                    extend: 'collection',
+                    text: 'Reboot <i class="fa-solid fa-rotate-right" style="vertical-align: middle; font-size: 15px;"></i>',
+                    className: 'btn btn-sm btn-light btn-reboot text-nowrap me-3 mb-3 rounded-1 disabled',
+                    buttons: [
+                        {
+                            text: 'Reboot',
+                            action: function (e, dt, node, config) {
+                                // Закрываем выпадающее меню
+                                $('.dt-button-collection').hide();
+                                let runningVM = table.rows({ selected: true })
+                                    .data()
+                                    .toArray()
+                                    .filter(vm => vm.status === 'RUNNING');
+
+                                // ID ВМ
+                                let vmID = runningVM.map(vm => vm.id);
+                                showModal('staticbtnReboot', `Do you want to reboot VM with ID: ${vmID}?`);
+                            }
+                        },
+                        {
+                            text: 'Reboot hard', // Пункт меню "Delete"
+                            action: function (e, dt, node, config) {
+                                // Закрываем выпадающее меню
+                                $('.dt-button-collection').hide();
+                                let runningVM = table.rows({ selected: true })
+                                    .data()
+                                    .toArray()
+                                    .filter(vm => vm.status === 'RUNNING');
+
+                                // ID ВМ
+                                let vmID = runningVM.map(vm => vm.id);
+                                showModal('staticbtnReboot', `Do you want to hard reboot VM with ID: ${vmID}?`);
+                            }
+                        },
+                    ]
+                },
+                {
+                    text: 'Stop <i class="fa-solid fa-power-off">',
                     className: 'btn btn-sm btn-light btn-stop text-nowrap me-3 mb-3 rounded-1 disabled',
                     action: function (e, dt, node, config) {
                         const runningVM = table.rows({ selected: true })
@@ -239,9 +276,9 @@ let table = new DataTable('#table-vm', {
                     }
                 },
                 {
-                    // Кнопка для открытия модального окна
+                    // Кнопка delete
                     text: 'Delete <i class="fa-solid fa-trash" style="vertical-align: middle; font-size: 15px"></i>',
-                    className: 'btn btn-sm btn-danger text-nowrap me-4 mb-3 rounded-1 disabled',
+                    className: 'btn btn-sm btn-red text-nowrap me-4 mb-3 rounded-1 disabled',
                     action: function (e, dt, node, config) {
                         let checkboxes = table.rows({ selected: true }).data().pluck('id').toArray();
                         showModal('staticBackdrop', `Do you want to delete VM with ID: ${checkboxes}?`);
@@ -279,7 +316,7 @@ function showModal(modalId, message) {
 // Активация кнопки Delete в зависимости от состояния чекбоксов
 //table.on('select deselect', function () {
 //    let checkboxes = table.rows({ selected: true }).count();
-//    table.buttons('.btn-danger')[checkboxes > 0 ? 'enable' : 'disable']();
+//    table.buttons('.btn-red')[checkboxes > 0 ? 'enable' : 'disable']();
 //});
 
 
@@ -290,12 +327,14 @@ table.on('select deselect', function () {
     const stateStopped = selected.some(row => row.status === 'STOPPED');
 
     //table.buttons('.btn-start')[stateStopped ? 'enable' : 'disable']();
+    // Кнопка reboot
+    table.buttons('.btn-reboot')[stateRunning ? 'enable' : 'disable']();
     // Кнопка  Stop
     table.buttons('.btn-stop')[stateRunning ? 'enable' : 'disable']();
     // Кнопка Delete
-    table.buttons('.btn-danger')[selected.length > 0 ? 'enable' : 'disable']();
+    table.buttons('.btn-red')[selected.length > 0 ? 'enable' : 'disable']();
     // Кнопка Start
-    table.buttons('.btn-primary')[stateStopped ? 'enable' : 'disable']();
+    table.buttons('.btn-blue')[stateStopped ? 'enable' : 'disable']();
 });
 
 
@@ -314,7 +353,7 @@ document.getElementById('confirmDelBtn').addEventListener('click', function () {
     // Обновляем localStorage
     saveData();
     // Принудительно деактивируем кнопку после удаления
-    table.buttons('.btn-stop, .btn-danger, .btn-stop').disable();
+    table.buttons('.btn-stop, .btn-red, .btn-stop').disable();
 
     let msg = `VM deleted ID: ${selectedIds}`;
     createAlert(msg, 'secondary');
@@ -354,11 +393,38 @@ document.getElementById('confirmStartBtn').addEventListener('click', function ()
     // Сохраняем в localStorage
     saveData();
     // Выключаем кнопки
-    table.buttons('.btn-stop, .btn-danger, .btn-primary').disable();
+    table.buttons('.btn-stop, .btn-red, .btn-blue').disable();
     createAlert(`VM starting ID: ${vmID}`, 'warning');
 
     bootstrap.Modal.getInstance('#staticbtnStart').hide();
 });
+
+
+// Обработчик кнопки "Reboot" в модальном окне
+document.getElementById('confirmRebootBtn').addEventListener('click', function () {
+    // Получаем выбранные ВМ со статусом RUNNING
+    const runningVM = table.rows({ selected: true })
+        .data()
+        .toArray()
+        .filter(vm => vm.status === 'RUNNING');
+
+    // ID ВМ
+    const vmID = runningVM.map(vm => vm.id);
+
+    // Быстрое обновление таблицы (без полной перерисовки)
+    table.rows().every(function () {
+        const rowData = this.data();
+        if (vmID.includes(rowData.id)) {
+            this.data({ ...rowData, status: 'REBOOTING' }).draw(false);
+        }
+    });
+
+    // Выключаем кнопки
+    table.buttons('.btn-stop, .btn-reboot, .btn-red').disable();
+    createAlert(`VM reboot ID: ${vmID}`, 'warning');
+    bootstrap.Modal.getInstance('#staticbtnReboot').hide();
+});
+
 
 // Обработчик кнопки "Stop" в модальном окне
 document.getElementById('confirmStopBtn').addEventListener('click', function () {
@@ -389,7 +455,7 @@ document.getElementById('confirmStopBtn').addEventListener('click', function () 
     // Сохраняем в localStorage
     saveData();
     // Выключаем кнопки
-    table.buttons('.btn-stop, .btn-danger').disable();
+    table.buttons('.btn-stop, .btn-red').disable();
     createAlert(`VM stopped ID: ${vmID}`, 'warning');
     bootstrap.Modal.getInstance('#staticbtnStop').hide();
 });
