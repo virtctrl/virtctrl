@@ -158,7 +158,7 @@ table.table.dataTable.table-hover>tbody>tr:hover>* {
 }
 
 .btn-red {
-  --bs-btn-color: #000;
+  --bs-btn-color: black;
   --bs-btn-bg: #ff6b6b;
   --bs-btn-border-color: #ff6b6b;
   --bs-btn-hover-bg: #e55959;

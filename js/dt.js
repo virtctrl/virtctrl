@@ -52,7 +52,20 @@ document.getElementById('submitVm').addEventListener('click', function () {
     if (name) {
         name = name;
     } else {
-        name = `vm${1000 + data.vm.length + 1}`;
+        //name = `vm${1000 + data.vm.length + 1}`;
+        // Нужно объединить в функцию, которая будет возвращать id и имена ВМ с инкрементом в +1
+        let allname = data.vm.map(vm => vm.name);
+        let maxname = allID[0];
+        for (let i = 0; i < allname.length; i++) {
+            if (allname[i] > maxname) {
+                maxname = allname[i];
+            }
+        }
+        console.log(maxname);
+        let vmName = maxname.slice(2,);
+        console.log(vmName);
+        name = `vm${Number(vmName) + 1}`;
+
     }
     const newVm = {
         id: vmid,
@@ -176,7 +189,7 @@ let table = new DataTable('#table-vm', {
             buttons: [
                 {
                     text: 'Create  <i class="fa-solid fa-plus" style="vertical-align: middle; font-size: 15px;"></i>',
-                    className: 'btn btn-sm btn-green text-nowrap me-2 rounded-1 mb-3 vb',
+                    className: 'btn-sm btn-green text-nowrap me-2 rounded-1 mb-3',
                     action: function () {
                         showCreateForm(); // Показываем форму
                     },
