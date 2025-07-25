@@ -274,6 +274,47 @@ let table = new DataTable('#table-vm', {
                     ]
                 },
                 {
+                    // Кнопка reboot
+                    extend: 'collection',
+                    text: 'Stop <i class="fa-solid fa-power-off" style="vertical-align: middle; font-size: 15px;"></i>',
+                    className: 'btn btn-sm btn-light btn-reboot text-nowrap me-3 mb-3 rounded-1 disabled',
+                    buttons: [
+                        {
+                            text: 'Stop',
+                            action: function (e, dt, node, config) {
+                                // Закрываем выпадающее меню
+                                $('.dt-button-collection').hide();
+                                const runningVM = table.rows({ selected: true })
+                                    .data()
+                                    .toArray()
+                                    .filter(vm => vm.status === 'RUNNING');
+
+                                // ID ВМ
+                                const vmID = runningVM.map(vm => vm.id);
+                                // Кнопка для открытия модального окна
+                                showModal('staticbtnStop', `Do you want to stop VM with ID: ${vmID}?`);
+                            }
+                        },
+                        {
+                            text: 'Power off hard', // Пункт меню "Delete"
+                            action: function (e, dt, node, config) {
+                                // Закрываем выпадающее меню
+                                $('.dt-button-collection').hide();
+                                const runningVM = table.rows({ selected: true })
+                                    .data()
+                                    .toArray()
+                                    .filter(vm => vm.status === 'RUNNING');
+
+                                // ID ВМ
+                                const vmID = runningVM.map(vm => vm.id);
+                                // Кнопка для открытия модального окна
+                                showModal('staticbtnStop', `Do you want to power off hard VM with ID: ${vmID}?`);
+                            }
+                        },
+                    ]
+                },
+                /*
+                {
                     text: 'Stop <i class="fa-solid fa-power-off">',
                     className: 'btn btn-sm btn-light btn-stop text-nowrap me-3 mb-3 rounded-1 disabled',
                     action: function (e, dt, node, config) {
@@ -288,6 +329,7 @@ let table = new DataTable('#table-vm', {
                         showModal('staticbtnStop', `Do you want to stop VM with ID: ${vmID}?`);
                     }
                 },
+                */
                 {
                     // Кнопка delete
                     text: 'Delete <i class="fa-solid fa-trash" style="vertical-align: middle; font-size: 15px"></i>',
