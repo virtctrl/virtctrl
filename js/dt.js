@@ -36,37 +36,42 @@ function getIP() {
     return null; // Если свободных нет
 }
 
+// Функция возвращает id и name с инкрементом +1 
+function getNameOrId(data, field) {
+    // Получаем все значения указанного поля
+    const allValues = data.vm.map(vm => vm[field]);
+
+    if (field === 'id') {
+        // Для ID находим максимальное значение и добавляем 1
+        const maxID = Math.max(...allValues);
+        return Number(maxID) + 1;
+    } else if (field === 'name') {
+        // Для name извлекаем числовую часть, находим максимум и добавляем 1
+        let maxName = allValues[0];
+        for (let i = 0; i < allValues.length; i++) {
+            if (allValues[i] > maxName) {
+                maxName = allValues[i];
+            }
+        }
+        console.log(maxName);
+        let vmName = maxName.slice(2);
+        console.log(vmName);
+        return `vm${Number(vmName) + 1}`;
+
+    }
+}
+
 // Обработчик для кнопки "Create" в форме
 document.getElementById('submitVm').addEventListener('click', function () {
-    // Получаем следующий по счету id
-    let allID = data.vm.map(vm => vm.id);
-    let maxID = allID[0];
-    for (let i = 0; i < allID.length; i++) {
-        if (allID[i] > maxID) {
-            maxID = allID[i];
-        }
-    }
-    let vmid = Number(maxID) + 1;
+
     // Используем имя ВМ из формы
     let name = document.getElementById('vmName').value;
     if (name) {
         name = name;
     } else {
-        //name = `vm${1000 + data.vm.length + 1}`;
-        // Нужно объединить в функцию, которая будет возвращать id и имена ВМ с инкрементом в +1
-        let allname = data.vm.map(vm => vm.name);
-        let maxname = allID[0];
-        for (let i = 0; i < allname.length; i++) {
-            if (allname[i] > maxname) {
-                maxname = allname[i];
-            }
-        }
-        console.log(maxname);
-        let vmName = maxname.slice(2,);
-        console.log(vmName);
-        name = `vm${Number(vmName) + 1}`;
-
+        name = getNameOrId(data, 'name');
     }
+    let vmid = getNameOrId(data, 'id')
     const newVm = {
         id: vmid,
         name: name,
@@ -105,7 +110,7 @@ DataTable.defaults.layout = {
 DataTable.Buttons.defaults.dom.button.className = 'btn';
 
 let table = new DataTable('#table-vm', {
-    pageLength: 3,
+    pageLength: 5,
     responsive: true,
     columnDefs: [
         {
@@ -165,7 +170,7 @@ let table = new DataTable('#table-vm', {
         },
         bottomStart: {
             pageLength: {
-                menu: [3, 5, 10, 25, 50],
+                menu: [5, 10, 15, 25, 50],
             },
             info: {
                 empty: 'Showing _START_ to _END_ of _TOTAL_ _ENTRIES-TOTAL_'

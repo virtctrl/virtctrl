@@ -11,7 +11,7 @@ let data;
         data = {
             "version": "0.1",
             "nodes": [{
-                "id": "1",
+                "id": 1,
                 "name": "kvm-nvme1.virtctrl.com",
                 "ip": "172.16.1.254",
                 "status": "CONNECTED",
@@ -21,7 +21,7 @@ let data;
 
             },
             {
-                "id": "2",
+                "id": 2,
                 "name": "kvm-nvme2.virtctrl.com",
                 "ip": "172.16.1.253",
                 "status": "CONNECTED",
@@ -30,7 +30,7 @@ let data;
                 "storage": "3,5TB"
             }],
             "vm": [{
-                "id": "1",
+                "id": 1,
                 "name": "vm1001",
                 "owner": "virtctrl",
                 "status": "STOPPED",
@@ -40,7 +40,7 @@ let data;
                 "node": "kvm-nvme1.virtctrl.com"
             },
             {
-                "id": "2",
+                "id": 2,
                 "name": "vm1002",
                 "owner": "virtctrl",
                 "status": "RUNNING",
@@ -50,7 +50,7 @@ let data;
                 "node": "kvm-nvme1.virtctrl.com"
             },
             {
-                "id": "3",
+                "id": 3,
                 "name": "vm1003",
                 "owner": "virtctrl",
                 "status": "RUNNING",
@@ -60,7 +60,7 @@ let data;
                 "node": "kvm-nvme1.virtctrl.com"
             },
             {
-                "id": "4",
+                "id": 4,
                 "name": "vm1004",
                 "owner": "virtctrl",
                 "status": "STOPPED",

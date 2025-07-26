@@ -1,8 +1,10 @@
 import {data, saveData, getData} from "./data.js";
 
 // Получаем ID ВМ из URL
-const vmId = new URLSearchParams(window.location.search).get("id");
-const vm = data.vm.find(vm => vm.id === Number(vmId));
+let vmId = new URLSearchParams(window.location.search).get("id");
+console.log(data.vm);
+let vm = data.vm.find(vm => vm.id === Number(vmId));
+console.log(vm);
 // Отображаем инфо о ВМ
 const container = document.getElementById('vm-info');
 if (vm) {
@@ -101,10 +103,10 @@ function getOptions(label, maxY) {
 const timestamps = generateTimestamps24h();
 
 // Генерируем данные по каждой метрике, указав максимальные значения
-const cpuData = generateData(timestamps, 100);    // CPU: 0–100%
+const cpuData = generateData(timestamps, 30);    // CPU: 0–100%
 const ramData = generateData(timestamps, 1024);   // RAM: 0–1024 MB
-const netData = generateData(timestamps, 800);    // Net: 0–800 Kbps
-const diskData = generateData(timestamps, 200);   // Disk: 0–200 MB/s
+const netData = generateData(timestamps, 300);    // Net: 0–800 Kbps
+const diskData = generateData(timestamps, 100);   // Disk: 0–200 MB/s
 
 // Создаём график CPU
 new Chart(document.getElementById('cpuChart'), {
