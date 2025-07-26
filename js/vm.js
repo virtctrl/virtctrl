@@ -1,14 +1,8 @@
 import {data, saveData, getData} from "./data.js";
 
-console.log(data);
-
 // Получаем ID ВМ из URL
-const id = new URLSearchParams(window.location.search).get("id");
-
-// Достаем данные из localStorage
-//data = JSON.parse(localStorage.getItem("virtctrlData") || "{}");
-const vm = data.vm?.find(vm => vm.id === id);
-
+const vmId = new URLSearchParams(window.location.search).get("id");
+const vm = data.vm.find(vm => vm.id === Number(vmId));
 // Отображаем инфо о ВМ
 const container = document.getElementById('vm-info');
 if (vm) {
