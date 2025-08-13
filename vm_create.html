@@ -1,0 +1,336 @@
+    <!DOCTYPE html>
+    <html lang="en">
+
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>VM OS Selection</title>
+        <link rel="stylesheet" href=" https://use.fontawesome.com/releases/v6.6.0/css/all.css">
+        <link
+            href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+            rel="stylesheet">
+        <link rel="stylesheet" href=" https://use.fontawesome.com/releases/v6.6.0/css/all.css">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+            integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous" />
+        <link rel="stylesheet" href="static/vm_create.css" />
+    </head>
+
+    <body>
+        <div class="container-sm mt-5">
+
+            <div class="row">
+                <div class="col">
+                    <button type="button" class="text-start btn btn-sm btn-light w-50 me-3" id="backButton"><i
+                            class="fa-solid fa-angle-left fa-xl"></i></button>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col-6">
+                    <div class="mb-4">
+                        <div class="form-label">Кластер</div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="cluster" id="moscow" value="Москва" checked>
+                            <label class="form-check-label" for="moscow">Москва</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="cluster" id="amsterdam" value="Амстердам">
+                            <label class="form-check-label" for="amsterdam">Амстердам</label>
+                        </div>
+
+                    </div>
+                    <div class="mb-4">
+                        <div class="form-label">Операционная система</div>
+                        <div class="row row-cols-1 row-cols-md-2 g-1">
+                            <div class="col">
+                                <!-- Ubuntu -->
+                                <div class="d-grid">
+                                    <input type="radio" class="btn-check rounded-1" name="os" id="ubuntu" value="Ubuntu"
+                                        autocomplete="off" checked />
+                                    <label class="btn plan-btn py-1 px-2 text-start" for="ubuntu">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="d-flex align-items-center flex-grow-1 me-2 os-type">
+                                                <img class="me-2" src="static/logo/ubuntu.svg" width="25" height="25" />
+                                                Ubuntu
+                                            </span>
+                                            <select id="ubuntuVersion" class="form-select form-select-sm flex-shrink-0"
+                                                style="width: auto">
+                                                <option value="22.04">22.04</option>
+                                                <option value="20.04">20.04</option>
+                                            </select>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <!-- Debian -->
+                                <div class="d-grid">
+                                    <input type="radio" class="btn-check" name="os" id="debian" value="Debian"
+                                        autocomplete="off" />
+                                    <label class="btn plan-btn py-1 px-2 text-start" for="debian">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="d-flex align-items-center flex-grow-1 me-2 os-type">
+                                                <img class="me-2" src="static/logo/clipart546985.png" width="20"
+                                                    height="25" />
+                                                Debian
+                                            </span>
+                                            <select id="debianVersion" class="form-select form-select-sm flex-shrink-0"
+                                                style="width: auto">
+                                                <option value="12">12</option>
+                                                <option value="11">11</option>
+                                            </select>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <!-- AlmaLinux -->
+                                <div class="d-grid">
+                                    <input type="radio" class="btn-check" name="os" id="almalinux" value="Almalinux"
+                                        autocomplete="off" />
+                                    <label class="btn plan-btn py-1 px-2 text-start" for="almalinux">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="d-flex align-items-center flex-grow-1 me-2 os-type">
+                                                <img class="me-2" src="static/logo/alma.svg" width="25" height="25" />
+                                                AlmaLinux
+                                            </span>
+                                            <select id="almalinuxVersion" class="form-select form-select-sm flex-shrink-0"
+                                                style="width: auto">
+                                                <option value="8">8</option>
+                                                <option value="9">9</option>
+                                                <option value="10">10</option>
+                                            </select>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <!-- CentOS -->
+                                <div class="d-grid">
+                                    <input type="radio" class="btn-check" name="os" id="centos" value="CentOS"
+                                        autocomplete="off" />
+                                    <label class="btn plan-btn py-1 px-2 text-start" for="centos">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="d-flex align-items-center flex-grow-1 me-2 os-type">
+                                                <img class="me-2" src="static/logo/centos.svg" width="25" height="25" />
+                                                CentOS
+                                            </span>
+                                            <select id="centosVersion" class="form-select form-select-sm flex-shrink-0"
+                                                style="width: auto">
+                                                <option value="8">8</option>
+                                                <option value="9">9</option>
+                                                <option value="10">10</option>
+                                            </select>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="form-label">Тарифный план</div>
+                        <div class="row row-cols-1 row-cols-md-2 g-1">
+                            <div class="col">
+                                <div class="d-grid">
+                                    <input type="radio" class="btn-check" name="plan" id="vps1" value="VPS 1"
+                                        autocomplete="off" checked>
+                                    <label class="btn plan-btn py-2 px-2 text-start" for="vps1">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="d-flex align-items-center flex-grow-1 me-2">
+                                                <strong>VPS 1</strong>
+                                            </span>
+                                            <div class="text-muted small">1 vCPU, 1 GB RAM, 15 GB SSD</div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="d-grid">
+                                    <input type="radio" class="btn-check" name="plan" id="vps2" value="VPS 2"
+                                        autocomplete="off">
+                                    <label class="btn border plan-btn py-2 px-2 text-start" for="vps2">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="d-flex align-items-center flex-grow-1 me-2">
+                                                <strong>VPS 2</strong>
+                                            </span>
+                                            <div class="text-muted small">2 vCPU, 2 GB RAM, 30 GB SSD</div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="d-grid">
+                                    <input type="radio" class="btn-check" name="plan" id="vps3" value="VPS 3"
+                                        autocomplete="off">
+                                    <label class="btn plan-btn py-2 px-2 text-start" for="vps3">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="d-flex align-items-center flex-grow-1 me-2">
+                                                <strong>VPS 3</strong>
+                                            </span>
+                                            <div class="text-muted small">2 vCPU, 4 GB RAM, 60 GB SSD</div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="d-grid">
+                                    <input type="radio" class="btn-check" name="plan" id="vps4" value="VPS 4"
+                                        autocomplete="off">
+                                    <label class="btn plan-btn py-2 px-2 text-start" for="vps4">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="d-flex align-items-center flex-grow-1 me-2">
+                                                <strong>VPS 4</strong>
+                                            </span>
+                                            <div class="text-muted small">4 vCPU, 8 GB RAM, 120 GB SSD</div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="node" class="form-label">Узел кластера</label>
+                        <select class="form-select" id="node" required>
+                            <option value="kvm-nvme1.virtctrl.com">kvm-nvme1.virtctrl.com</option>
+                            <option value="kvm-nvme2.virtctrl.com">kvm-nvme2.virtctrl.com</option>
+                        </select>
+                    </div>
+
+
+                </div>
+                <div class="col-6">
+                    <div class="form-label">Конфигурация</div>
+                    <div class="card w-50 shadow-sm border-0">
+
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="d-flex align-items-center flex-grow-1 me-2 os-type">Кластер
+                                    </span>
+                                    <span class="card-text" id="textcluster">Москва</span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="d-flex align-items-center flex-grow-1 me-2 os-type">ОC
+                                    </span>
+                                    <span class="card-text" id="textos">Ubuntu 22.04
+                                    </span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="d-flex align-items-center flex-grow-1 me-2 os-type">Тарифный план
+                                    </span>
+                                    <span id="textplan">
+                                        VPS 1</span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="d-flex align-items-center flex-grow-1 me-2 os-type">Имя ВМ
+                                    </span>
+                                    <input type="text" class="form-control form-control-sm" id="vmName" placeholder="Имя ВМ"
+                                        style="max-width: 200px;" required>
+                                </div>
+
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <label for="userPassword">Пароль:</label>
+                                    <input class="mt-2 mb-2 form-control form-control-sm" id="userPassword" type="password" style="max-width: 200px;" placeholder="Пароль" autocomplete="current-password" />
+
+                                </div>
+                                <div class="text-end">
+                                    <button type="button" id="btnCreate" class="btn w-100 btn-success rounded-1"
+                                        style="font-size: 14px;">Create</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+            crossorigin="anonymous"></script>
+        <script>
+            // Функция для обновления текста ОС в карточке
+            function updateOsText() {
+                // Находим выбранную ОС
+                const selectedOs = document.querySelector('input[name="os"]:checked');
+                if (!selectedOs) return; // Если ничего не выбрано
+
+                // Получаем версию из соответствующего select
+                const osVersion = document.getElementById(`${selectedOs.value.toLowerCase()}Version`).value;
+                const fullOs = `${selectedOs.value} ${osVersion}`;
+
+                // Обновляем текст в карточке
+                document.getElementById('textos').textContent = fullOs;
+            }
+
+            // Вешаем обработчик на все радиокнопки ОС
+            document.querySelectorAll('input[name="os"]').forEach(radio => {
+                radio.addEventListener('change', updateOsText);
+            });
+
+            // Вешаем обработчик на все select с версиями ОС
+            document.querySelectorAll('[id$="Version"]').forEach(select => {
+                select.addEventListener('change', updateOsText);
+            });
+
+            // Инициализация при загрузке (если есть выбранная ОС)
+            updateOsText();
+
+            // Показываем кластер в карточке
+            document.querySelectorAll('input[name="cluster"]').forEach(radio => {
+                radio.addEventListener('change', function () {
+                    if (this.checked) {
+                        document.getElementById('textcluster').textContent = this.value;
+                    }
+                });
+            });
+
+            // Показываем кластер в карточке
+            document.querySelectorAll('input[name="plan"]').forEach(radio => {
+                radio.addEventListener('change', function () {
+                    if (this.checked) {
+                        document.getElementById('textplan').textContent = this.value;
+                    }
+                });
+            });
+
+            /*
+            // Показываем ОС в карточке
+            document.querySelectorAll('input[name="os"]').forEach(radio => {
+                radio.addEventListener('change', function () {
+                    if (this.checked) {
+                        let osVersion = document.getElementById(`${this.value.toLowerCase()}Version`).value;
+                        let fullOs = `${this.value} ${osVersion}`;
+                        document.getElementById('textos').textContent = fullOs;
+                    }
+                });
+            });
+            */
+
+            document.getElementById('btnCreate').addEventListener('click', function () {
+                // Кластер
+                let cluster = document.querySelector('input[name="cluster"]:checked').value;
+                console.log(cluster);
+                // Получаем выбранную ОС
+                const os = document.querySelector('input[name="os"]:checked').value;
+                console.log(os);
+                let osVersion = document.getElementById(`${os.toLowerCase()}Version`).value;
+                // Получаем select для выбранной ОС
+                console.log(osVersion);
+                const fullOs = `${os} ${osVersion}`;
+                // Тарифный план
+                const plan = document.querySelector('input[name="plan"]:checked').value;
+                console.log(plan);
+                // Узел кластера
+                const node = document.getElementById('node').value;
+                console.log(node);
+
+                let textcluster = document.getElementById('textcluster').textContent = cluster;
+            });
+
+        </script>
+    </body>
+
+    </html>

@@ -145,10 +145,11 @@ table.table.dataTable.table-hover>tbody>tr:hover>* {
 }
 
 .btn-green {
-  --bs-btn-color: #000;
-  --bs-btn-bg: #7fd1ae;
-  --bs-btn-border-color: #7fd1ae;
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #29897f;
+  --bs-btn-border-color: #29897f;
   --bs-btn-hover-bg: #64b996;
+  --bs-btn-hover-color: #fff;
   --bs-btn-hover-border-color: #64b996;
   --bs-btn-active-bg: #64b996;
   --bs-btn-active-border-color: #64b996;
@@ -158,9 +159,10 @@ table.table.dataTable.table-hover>tbody>tr:hover>* {
 }
 
 .btn-red {
-  --bs-btn-color: black;
+  --bs-btn-color: #fff;
   --bs-btn-bg: #ff6b6b;
   --bs-btn-border-color: #ff6b6b;
+  --bs-btn-hover-color: #fff;
   --bs-btn-hover-bg: #e55959;
   --bs-btn-hover-border-color: #e55959;
   --bs-btn-active-bg: #ff6b6b;
@@ -181,9 +183,10 @@ table.table.dataTable.table-hover>tbody>tr:hover>* {
 }
 
 .btn-blue {
-  --bs-btn-color: #000;
-  --bs-btn-bg: #7dc9fd;
-  --bs-btn-border-color: #7dc9fd;
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #006999;
+  --bs-btn-border-color: #006999;
+  --bs-btn-hover-color: #fff;
   --bs-btn-hover-bg: #4DBBD3;
   --bs-btn-hover-border-color: #4DBBD3;
   --bs-btn-active-bg: #7dc9fd;
@@ -210,3 +213,35 @@ table.table.dataTable.table-hover>tbody>tr:hover>* {
     box-shadow: none !important;
     outline: none !important;
 }
+
+/* Основные стили для кнопок тарифов */
+.plan-btn {
+  border: 1px solid #dee2e6 !important;
+  padding: 12px;
+  margin-right: 10px;
+  margin-bottom: 10px;
+  text-align: left;
+  
+  transition: all 0.3s ease;
+}
+
+/* Стиль для выбранного тарифа */
+.btn-check:checked + .plan-btn {
+  
+  border-color: #343a40 !important;
+
+}
+
+
+
+/* Ховер-эффект */
+.plan-btn:hover {
+  background-color: #e9ecef;
+  border-color: #adb5bd !important;
+}
+
+/*
+.form-select {
+    border: none !important;
+}
+*/

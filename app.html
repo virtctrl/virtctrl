@@ -6,8 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>virtctrl</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href=" https://use.fontawesome.com/releases/v6.6.0/css/all.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
@@ -114,45 +116,147 @@
     <div id="createVmFormContainer" style="display: none;">
         <div class="container-sm mt-5">
             <div class="row">
-                <div class="col-12">
-                    <button type="button" class="btn btn-sm btn-secondary" id="backButton">Back</button>
-                    <button type="button" class="btn btn-sm btn-secondary" id="resetButton">Reset</button>
-                    <button type="button" class="btn btn-sm btn-secondary" id="submitVm">Create</button>
-                </div>
-                <div class="col-12 mt-3">
-                    <form id="createVmForm">
-                        <div class="mb-3">
-                            <label for="vmName" class="form-label">VM name</label>
-                            <input type="text" class="form-control" id="vmName" placeholder="Enter VM name" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="vmPlan" class="form-label">Plan</label>
-                            <select class="form-select" id="vmPlan" required>
-                                <option value="VPS 1">VPS 1</option>
-                                <option value="VPS 2">VPS 2</option>
-                                <option value="VPS 3">VPS 3</option>
-                                <option value="VPS 4">VPS 4</option>
-                            </select>
-                        </div>
-                        <div class="mb-3">
-                            <label for="vmOs" class="form-label">Operating System</label>
-                            <select class="form-select" id="vmOs" required>
-                                <option value="Debian 12">Debian 12</option>
-                                <option value="Ubuntu 20.04">Ubuntu 24.04</option>
-                                <option value="CentOS 7">AlmaLinux 9</option>
-                            </select>
-                        </div>
-                        <div class="mb-3">
-                            <label for="vmNode" class="form-label">Node</label>
-                            <select class="form-select" id="vmNode" required>
-                                <option value="kvm-nvme1.virtctrl.com">kvm-nvme1.virtctrl.com</option>
-                                <option value="kvm-nvme2.virtctrl.com">kvm-nvme2.virtctrl.com</option>
-                            </select>
-                        </div>
-                    </form>
+                <div class="col">
+                    <button type="button" class="btn btn-sm btn-blue me-3" id="backButton"><i
+                            class="fa-solid fa-arrow-left" style="vertical-align: middle; font-size: 14px;"></i>
+                        <i class="fa-solid fa-list" style="vertical-align: middle; font-size: 14px;"></i></button>
+                    <button type="button" class="btn btn-sm btn-secondary me-2" id="resetButton">Reset</button>
+                    <button type="button" class="btn btn-sm btn-green" id="submitVm">Create</button>
                 </div>
             </div>
+
+            <form id="createVmForm">
+                <div class="row">
+                    
+                    <div class="mb-3">
+                        <label for="vmName" class="form-label">VM name</label>
+                        <input type="text" class="form-control" id="vmName" placeholder="Enter VM name" required>
+                    </div>
+                    
+                    <div class="mt-3 mb-3">
+  <div class="form-label">Operating System</div>
+  
+  <div class="row row-cols-2">
+    <!-- Ubuntu -->
+    <div class="col">
+      <div class="d-grid">
+        <input type="radio" class="btn-check" name="os" id="ubuntu" value="Ubuntu" autocomplete="off" checked>
+        <label class="btn plan-btn py-1 px-2 text-start" for="ubuntu"> <!-- text-start для выравнивания текста -->
+          <div class="d-flex justify-content-between align-items-center w-100">
+            <span class="d-flex align-items-center flex-grow-1 me-2"> <!-- flex-grow-1 занимает доступное пространство -->
+              <i class="fa-brands fa-ubuntu fa-lg me-2" style="color: #e1740e;"></i>
+              Ubuntu
+            </span>
+            <select id="ubuntuVersion" class="form-select form-select-sm flex-shrink-0" style="width: auto"> <!-- flex-shrink-0 предотвращает сжатие -->
+              <option value="22.04">22.04</option>
+              <option value="20.04">20.04</option>
+            </select>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- Debian -->
+    <div class="col">
+      <div class="d-grid">
+        <input type="radio" class="btn-check" name="os" id="debian" value="Debian" autocomplete="off">
+        <label class="btn plan-btn py-1               px-2 text-start" for="debian">
+          <div class="d-flex justify-content-between align-items-center w-100">
+            <span class="d-flex align-items-center flex-grow-1 me-2">
+              <i class="fa-brands fa-debian fa-lg me-2" style="color: #e51549;"></i>
+              Debian
+            </span>
+            <select id="debianVersion" class="form-select form-select-sm flex-shrink-0" style="width: auto">
+              <option value="12">12</option>
+              <option value="11">11</option>
+            </select>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- Almalinux -->
+    <div class="col">
+      <div class="d-grid">
+        <input type="radio" class="btn-check" name="os" id="almalinux" value="Almalinux" autocomplete="off">
+        <label class="btn plan-btn py-1 px-2 text-start" for="almalinux">
+          <div class="d-flex justify-content-between align-items-center w-100">
+            <span class="d-flex align-items-center flex-grow-1 me-2">
+              <i class="fa-brands fa-debian fa-lg me-2" style="color: #e51549;"></i>
+              Almalinux
+            </span>
+            <select id="almalinuxVersion" class="form-select form-select-sm flex-shrink-0" style="width: auto">
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10</option>
+            </select>
+          </div>
+        </label>
+      </div>
+    </div>
+    <div class="col">
+      <div class="d-grid">
+        <input type="radio" class="btn-check" name="os" id="centos" value="CentOS" autocomplete="off">
+        <label class="btn plan-btn py-1 px-2 text-start" for="centos">
+          <div class="d-flex justify-content-between align-items-center w-100">
+            <span class="d-flex align-items-center flex-grow-1 me-2">
+              <i class="fa-brands fa-debian fa-lg me-2" style="color: #e51549;"></i>
+              CentOS
+            </span>
+            <select id="centosVersion" class="form-select form-select-sm flex-shrink-0" style="width: auto">
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10</option>
+            </select>
+          </div>
+        </label>
+      </div>
+    </div>
+  </div>
+</div>
+
+                </div>
+                <div class="mb-3">
+                    <div class="form-label">Plan</div>
+
+                    <input type="radio" class="btn-check" name="plan" id="vps1" value="VPS 1" autocomplete="off"
+                        checked>
+                    <label class="btn plan-btn" for="vps1">
+                        <div><strong>VPS 1</strong></div>
+                        <div class="text-muted small">1 CPU, 1 GB RAM, 15 GB SSD</div>
+                    </label>
+
+                    <input type="radio" class="btn-check" name="plan" id="vps2" value="VPS 2" autocomplete="off">
+                    <label class="btn plan-btn" for="vps2">
+                        <div><strong>VPS 2</strong></div>
+                        <div class="text-muted small">1 CPU, 2 GB RAM, 30 GB SSD</div>
+                    </label>
+
+                    <input type="radio" class="btn-check" name="plan" id="vps3" value="VPS 3" autocomplete="off">
+                    <label class="btn custom-plan-btn" for="vps3">
+                        <div><strong>VPS 3</strong></div>
+                        <div class="text-muted small">2 CPU, 4 GB RAM, 60 GB SSD</div>
+                    </label>
+
+                    <input type="radio" class="btn-check" name="plan" id="vps4" value="VPS 4" autocomplete="off">
+                    <label class="btn custom-plan-btn" for="vps4">
+                        <div><strong>VPS 4</strong></div>
+                        <div class="text-muted small">4 CPU, 8 GB RAM, 120 GB SSD</div>
+                    </label>
+                </div>
+
+                <div class="mb-3">
+                    <label for="vmNode" class="form-label">Node</label>
+                    <select class="form-select" id="vmNode" required>
+                        <option value="kvm-nvme1.virtctrl.com">kvm-nvme1.virtctrl.com</option>
+                        <option value="kvm-nvme2.virtctrl.com">kvm-nvme2.virtctrl.com</option>
+                    </select>
+                </div>
+            </form>
         </div>
+    </div>
+
+    </div>
     </div>
     <!--Alert-->
     <div class="flex position-fixed bottom-0 end-0 me-3" id="bottom-alert"></div>
@@ -165,6 +269,7 @@
 
     <script type="module" src="js/data.js"></script>
     <script type="module" src="js/dt.js"></script>
+
 </body>
 
 </html>
