@@ -134,9 +134,8 @@ table.table.dataTable.table-hover>tbody>tr:hover>* {
 }
 
 .vm-stopped { background: #ff9b9b; }
-/*.vm-running { background-color: green; }
+/*.vm-running { background-color: green; }*/
 .vm-progress { background-color: #6c757d; }
-*/
 
 .dt-info {
     font-family: 'Poppins', sans-serif;
@@ -215,33 +214,65 @@ table.table.dataTable.table-hover>tbody>tr:hover>* {
 }
 
 /* Основные стили для кнопок тарифов */
+
 .plan-btn {
-  border: 1px solid #dee2e6 !important;
-  padding: 12px;
-  margin-right: 10px;
-  margin-bottom: 10px;
-  text-align: left;
-  
-  transition: all 0.3s ease;
+    border: 2px solid transparent !important; /* Резервируем место для границы */
+    padding: 12px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+    text-align: left;
+    font-size: 15px !important;
+    transition: all 0.3s ease;
+    background-color: white !important;
+    position: relative; /* Для псевдоэлемента */
+}
+
+/* Серые границы через псевдоэлемент */
+.plan-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border: 1px solid #dee2e6;
+    border-radius: inherit;
+    pointer-events: none;
 }
 
 /* Стиль для выбранного тарифа */
 .btn-check:checked + .plan-btn {
-  
-  border-color: #343a40 !important;
-
+    border-color: #5282ff !important;
+    box-shadow: none !important;
 }
 
-
+/* Убираем серую границу при выборе */
+.btn-check:checked + .plan-btn::before {
+    display: none;
+}
 
 /* Ховер-эффект */
-.plan-btn:hover {
-  background-color: #e9ecef;
-  border-color: #adb5bd !important;
+.plan-btn:hover::before {
+    border-color: #adb5bd;
 }
 
-/*
-.form-select {
+.plan-btn .form-select {
+    font-size: 14px;
     border: none !important;
 }
-*/
+
+.os-type {
+    font-size: 14px;
+    font-weight: 600;
+}
+.form-select {
+  font-size: 14px;
+}
+.form-label {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.card-text {
+  font-size: 15px !important;
+}

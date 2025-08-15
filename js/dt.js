@@ -61,16 +61,59 @@ function getNameOrId(data, field) {
     }
 }
 
+// Карточка в форме создания ВМ
+
+// Для радиокнопок ОС
+document.querySelectorAll('input[name="os"]').forEach(radio => {
+    radio.addEventListener('change', function () {
+        if (this.checked) {
+            const osVersion = document.getElementById(`${this.value.toLowerCase()}Version`).value;
+            document.getElementById('textos').textContent = `${this.value} ${osVersion}`;
+        }
+    });
+});
+
+// Для select с версиями ОС
+document.querySelectorAll('[id$="Version"]').forEach(select => {
+    select.addEventListener('change', function () {
+        const selectedOs = document.querySelector('input[name="os"]:checked');
+        if (selectedOs) {
+            document.getElementById('textos').textContent = `${selectedOs.value} ${this.value}`;
+        }
+    });
+});
+
+// Показываем кластер в карточке
+document.querySelectorAll('input[name="cluster"]').forEach(radio => {
+    radio.addEventListener('change', function () {
+        if (this.checked) {
+            document.getElementById('textcluster').textContent = this.value;
+        }
+    });
+});
+
+// Показываем план в карточке
+document.querySelectorAll('input[name="plan"]').forEach(radio => {
+    radio.addEventListener('change', function () {
+        if (this.checked) {
+            document.getElementById('textplan').textContent = this.value;
+        }
+    });
+});
+
+
+
 // Обработчик для кнопки "Create" в форме
-document.getElementById('submitVm').addEventListener('click', function () {
+document.getElementById('btnCreate').addEventListener('click', function () {
     // Получаем выбранную ОС
     const os = document.querySelector('input[name="os"]:checked').value;
-    console.log(os);
-
+    let osVersion = document.getElementById(`${os.toLowerCase()}Version`).value;
     // Получаем select для выбранной ОС
-    const versionSelect = document.getElementById(`${os.toLowerCase()}Version`);
-    const version = versionSelect.options[versionSelect.selectedIndex].value;
-    const fullOs = `${os} ${version}`;
+    const fullOs = `${os} ${osVersion}`;
+    // Тарифный план
+    const plan = document.querySelector('input[name="plan"]:checked').value;
+    // Узел кластера
+    const node = document.getElementById('node').value;
 
 
 
@@ -88,10 +131,9 @@ document.getElementById('submitVm').addEventListener('click', function () {
         owner: 'virtctrl',
         status: 'RUNNING',
         ip: getIP(),
-        plan: document.querySelector('input[name="plan"]:checked').value,
-        //os: document.getElementById('vmOs').value,
+        plan: plan,
         os: fullOs,
-        node: document.getElementById('vmNode').value
+        node: node
     };
 
     data.vm.push(newVm); // Добавляем новую ВМ в данные
@@ -464,7 +506,7 @@ document.getElementById('confirmStartBtn').addEventListener('click', function ()
     // Сохраняем в localStorage
     saveData();
     // Выключаем кнопки
-    table.buttons('.btn-stop, .btn-danger, .btn-blue').disable();
+    table.buttons('.btn-stop, .btn-danger, .btn-primary').disable();
     createAlert(`VM starting ID: ${vmID}`, 'warning');
 
     bootstrap.Modal.getInstance('#staticbtnStart').hide();
@@ -487,7 +529,16 @@ document.getElementById('confirmRebootBtn').addEventListener('click', function (
         const rowData = this.data();
         if (vmID.includes(rowData.id)) {
             this.data({ ...rowData, status: 'REBOOTING' }).draw(false);
+            //Получаем первую ячейку
+            const td = $(this.node()).find('td').eq(0);
+
+            // Очищаем от старого маркера (если есть)
+            td.find('.vm-status').remove();
+
+            // Добавляем новый маркер
+            td.prepend('<span class="vm-status vm-progress"></span>');
         }
+
     });
 
     // Выключаем кнопки
